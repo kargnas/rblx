@@ -1,0 +1,27 @@
+{
+  "name": "rblx-cli",
+  "version": "0.1.0",
+  "description": "Command-line tool for looking up Roblox users",
+  "bin": {
+    "rblx-cli": "bin/rblx-cli.js"
+  },
+  "files": [
+    "bin"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "roblox",
+    "cli"
+  ],
+  "author": "kargnas",
+  "license": "MIT",
+  "homepage": "https://github.com/kargnas/rblx",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kargnas/rblx.git",
+    "directory": "node"
+  }
+}
