@@ -1,0 +1,16 @@
+[package]
+name = "rblx-cli"
+version = "0.1.0"
+edition = "2024"
+description = "Command-line tool for looking up Roblox users"
+license = "MIT"
+readme = "README.md"
+keywords = ["roblox", "cli"]
+categories = ["command-line-utilities"]
+authors = ["kargnas"]
+homepage = "https://github.com/kargnas/rblx"
+repository = "https://github.com/kargnas/rblx"
+
+[dependencies]
+serde_json = "1.0.157"
+ureq = "3.6.0"
