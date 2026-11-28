@@ -2,7 +2,7 @@
 name = "rblx-cli"
 version = "0.1.0"
 edition = "2024"
-description = "Command-line tool for looking up Roblox users and avatars"
+description = "Command-line tool for looking up Roblox users, avatars, and online status"
 license = "MIT"
 readme = "README.md"
 keywords = ["roblox", "cli"]

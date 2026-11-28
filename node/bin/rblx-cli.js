@@ -4,9 +4,10 @@ const HELP = `Usage: rblx-cli <command> [args]
 Commands:
   user <name>              Look up a Roblox user by username
   avatar <name|userId>     Show the avatar image and worn items
+  presence <name|userId>   Show online status and current game
 
 Options:
-  --json        Print JSON (avatar)
+  --json        Print JSON (avatar, presence)
   -h, --help    Show this help`;
 
 const GROUPS = ["clothing", "accessories", "face", "body", "animations", "other"];
@@ -17,6 +18,8 @@ const GROUP_BY_TYPE = {
   body: ["Head", "DynamicHead", "Torso", "RightArm", "LeftArm", "LeftLeg", "RightLeg"],
 };
 const RESALE_RESTRICTIONS = ["Limited", "LimitedUnique", "Collectible"];
+const PRESENCE_STATUS = ["offline", "online", "in-game", "in-studio", "invisible"];
+const HIDDEN_NOTE = "Roblox hides game details, and may hide online status, from signed-out requests.";
 
 class HttpError extends Error {
   constructor(status) {
@@ -145,6 +148,32 @@ function printAvatar(result) {
   }
 }
 
+async function presence(input) {
+  const user = await resolveUser(input);
+  const { userPresences } = await api("https://presence.roblox.com/v1/presence/users", { userIds: [user.id] });
+  const p = userPresences[0];
+  return {
+    user: { id: user.id, name: user.name, displayName: user.displayName },
+    status: PRESENCE_STATUS[p.userPresenceType] ?? "unknown",
+    lastLocation: p.lastLocation || null,
+    placeId: p.placeId,
+    universeId: p.universeId,
+    gameId: p.gameId,
+    placeUrl: p.placeId ? `https://www.roblox.com/games/${p.placeId}` : null,
+    detailsHidden: !p.placeId,
+  };
+}
+
+function printPresence(result) {
+  console.log(`userId:       ${result.user.id}`);
+  console.log(`name:         ${result.user.name}`);
+  console.log(`displayName:  ${result.user.displayName}`);
+  console.log(`status:       ${result.status}`);
+  if (result.lastLocation) console.log(`lastLocation: ${result.lastLocation}`);
+  if (result.placeUrl) console.log(`placeUrl:     ${result.placeUrl}`);
+  if (result.detailsHidden) console.log(`note:         ${HIDDEN_NOTE}`);
+}
+
 const [command, ...rest] = process.argv.slice(2);
 const args = rest.filter((arg) => arg !== "--json");
 const json = args.length !== rest.length;
@@ -156,6 +185,7 @@ if (!command || command === "-h" || command === "--help") {
 
 const commands = {
   avatar: [avatar, printAvatar],
+  presence: [presence, printPresence],
 };
 
 try {

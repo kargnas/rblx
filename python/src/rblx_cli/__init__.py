@@ -9,9 +9,10 @@ HELP = """Usage: rblx-cli <command> [args]
 Commands:
   user <name>              Look up a Roblox user by username
   avatar <name|userId>     Show the avatar image and worn items
+  presence <name|userId>   Show online status and current game
 
 Options:
-  --json        Print JSON (avatar)
+  --json        Print JSON (avatar, presence)
   -h, --help    Show this help"""
 
 GROUPS = ["clothing", "accessories", "face", "body", "animations", "other"]
@@ -22,6 +23,8 @@ GROUP_BY_TYPE = {
     "body": ["Head", "DynamicHead", "Torso", "RightArm", "LeftArm", "LeftLeg", "RightLeg"],
 }
 RESALE_RESTRICTIONS = {"Limited", "LimitedUnique", "Collectible"}
+PRESENCE_STATUS = ["offline", "online", "in-game", "in-studio", "invisible"]
+HIDDEN_NOTE = "Roblox hides game details, and may hide online status, from signed-out requests."
 
 
 class RobloxError(Exception):
@@ -174,7 +177,37 @@ def print_avatar(result):
             print(f"  {item['name']} | {item['assetType']} | {price_text(item)} | {item['catalogUrl']}")
 
 
-COMMANDS = {"avatar": (avatar, print_avatar)}
+def presence(value):
+    user = resolve_user(value)
+    p = api("https://presence.roblox.com/v1/presence/users", {"userIds": [user["id"]]})["userPresences"][0]
+    status_index = p.get("userPresenceType")
+    place_id = p.get("placeId")
+    return {
+        "user": public_user(user),
+        "status": PRESENCE_STATUS[status_index] if status_index in range(len(PRESENCE_STATUS)) else "unknown",
+        "lastLocation": p.get("lastLocation") or None,
+        "placeId": place_id,
+        "universeId": p.get("universeId"),
+        "gameId": p.get("gameId"),
+        "placeUrl": f"https://www.roblox.com/games/{place_id}" if place_id else None,
+        "detailsHidden": not place_id,
+    }
+
+
+def print_presence(result):
+    print(f"userId:       {result['user']['id']}")
+    print(f"name:         {result['user']['name']}")
+    print(f"displayName:  {result['user']['displayName']}")
+    print(f"status:       {result['status']}")
+    if result["lastLocation"]:
+        print(f"lastLocation: {result['lastLocation']}")
+    if result["placeUrl"]:
+        print(f"placeUrl:     {result['placeUrl']}")
+    if result["detailsHidden"]:
+        print(f"note:         {HIDDEN_NOTE}")
+
+
+COMMANDS = {"avatar": (avatar, print_avatar), "presence": (presence, print_presence)}
 
 
 def main():

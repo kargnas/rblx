@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "rblx-cli"
 version = "0.1.0"
-description = "Command-line tool for looking up Roblox users and avatars"
+description = "Command-line tool for looking up Roblox users, avatars, and online status"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]

@@ -9,9 +9,10 @@ const HELP: &str = "Usage: rblx-cli <command> [args]
 Commands:
   user <name>              Look up a Roblox user by username
   avatar <name|userId>     Show the avatar image and worn items
+  presence <name|userId>   Show online status and current game
 
 Options:
-  --json        Print JSON (avatar)
+  --json        Print JSON (avatar, presence)
   -h, --help    Show this help";
 
 const GROUPS: [&str; 6] = ["clothing", "accessories", "face", "body", "animations", "other"];
@@ -22,6 +23,8 @@ const GROUP_BY_TYPE: [(&str, &[&str]); 4] = [
     ("body", &["Head", "DynamicHead", "Torso", "RightArm", "LeftArm", "LeftLeg", "RightLeg"]),
 ];
 const RESALE_RESTRICTIONS: [&str; 3] = ["Limited", "LimitedUnique", "Collectible"];
+const PRESENCE_STATUS: [&str; 5] = ["offline", "online", "in-game", "in-studio", "invisible"];
+const HIDDEN_NOTE: &str = "Roblox hides game details, and may hide online status, from signed-out requests.";
 
 static AGENT: LazyLock<Agent> =
     LazyLock::new(|| Agent::config_builder().http_status_as_error(false).build().into());
@@ -228,6 +231,54 @@ fn print_avatar(result: &Value) {
     }
 }
 
+fn presence(input: &str) -> Result<Value, Failure> {
+    let user = resolve_user(input)?;
+    let parsed = api(
+        "https://presence.roblox.com/v1/presence/users",
+        Some(json!({ "userIds": [user["id"]] })),
+    )?;
+    let p = &parsed["userPresences"][0];
+    let status = p["userPresenceType"]
+        .as_u64()
+        .and_then(|i| PRESENCE_STATUS.get(i as usize))
+        .copied()
+        .unwrap_or("unknown");
+    let place_url = match p["placeId"].as_u64() {
+        Some(place_id) => json!(format!("https://www.roblox.com/games/{place_id}")),
+        None => Value::Null,
+    };
+    let last_location = match text(&p["lastLocation"]) {
+        "" => Value::Null,
+        location => json!(location),
+    };
+    Ok(json!({
+        "user": public_user(&user),
+        "status": status,
+        "lastLocation": last_location,
+        "placeId": p["placeId"],
+        "universeId": p["universeId"],
+        "gameId": p["gameId"],
+        "placeUrl": place_url,
+        "detailsHidden": place_url.is_null(),
+    }))
+}
+
+fn print_presence(result: &Value) {
+    println!("userId:       {}", result["user"]["id"]);
+    println!("name:         {}", text(&result["user"]["name"]));
+    println!("displayName:  {}", text(&result["user"]["displayName"]));
+    println!("status:       {}", text(&result["status"]));
+    if let Some(location) = result["lastLocation"].as_str() {
+        println!("lastLocation: {location}");
+    }
+    if let Some(url) = result["placeUrl"].as_str() {
+        println!("placeUrl:     {url}");
+    }
+    if result["detailsHidden"] == true {
+        println!("note:         {HIDDEN_NOTE}");
+    }
+}
+
 fn main() {
     let argv: Vec<String> = std::env::args().skip(1).collect();
     let command = match argv.first().map(String::as_str) {
@@ -249,6 +300,7 @@ fn main() {
     let (run, show): (Run, fn(&Value)) = match (command, args.as_slice()) {
         ("user", [_]) if !as_json => (lookup_user, print_user),
         ("avatar", [_]) => (avatar, print_avatar),
+        ("presence", [_]) => (presence, print_presence),
         _ => {
             eprintln!("{HELP}");
             exit(1);
