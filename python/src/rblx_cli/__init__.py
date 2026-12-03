@@ -58,6 +58,8 @@ def api(url, body=None):
     csrf_token = headers.get("x-csrf-token")
     if status == 403 and csrf_token:
         status, headers, raw = send(url, body, {"x-csrf-token": csrf_token})
+    if status == 429:
+        raise RobloxError("Rate limited by Roblox API (HTTP 429). Wait a minute and try again.")
     if not 200 <= status < 300:
         raise HttpError(status)
     try:

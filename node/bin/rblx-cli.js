@@ -47,6 +47,7 @@ async function api(url, body) {
   if (res.status === 403 && csrfToken) {
     res = await send(url, { ...init, headers: { ...init.headers, "x-csrf-token": csrfToken } });
   }
+  if (res.status === 429) throw new Error("Rate limited by Roblox API (HTTP 429). Wait a minute and try again.");
   if (!res.ok) throw new HttpError(res.status);
   return res.json();
 }

@@ -70,6 +70,11 @@ fn api(url: &str, body: Option<Value>) -> Result<Value, Failure> {
         res = send(url, body.as_ref(), Some(&token))?;
     }
     match res.status().as_u16() {
+        429 => {
+            return Err(Failure::Message(
+                "Rate limited by Roblox API (HTTP 429). Wait a minute and try again.".into(),
+            ));
+        }
         200..=299 => {}
         code => return Err(Failure::Status(code)),
     }
