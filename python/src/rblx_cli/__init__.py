@@ -79,7 +79,7 @@ def lookup_user(name):
 
 
 def resolve_user(value):
-    if not re.fullmatch(r"\d+", value):
+    if not re.fullmatch(r"[0-9]+", value):
         return lookup_user(value)
     try:
         return api(f"https://users.roblox.com/v1/users/{value}")
