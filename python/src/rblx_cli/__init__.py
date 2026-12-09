@@ -479,7 +479,7 @@ def render_error(term, err):
     if term.art:
         head = with_face(term, face, "red", bubble(term, label, "b red", str(err)), True)
     else:
-        head = [f"{paint(term, 'Error:', 'b red')} {err}"]
+        head = wrap(f"Error: {err}", WIDTH)
     fixes = []
     for i, fix in enumerate(fixes_for(err)):
         for j, part in enumerate(fix.split("\n")):

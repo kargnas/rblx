@@ -434,7 +434,7 @@ function renderError(term, err) {
   const [face, label] = ERROR_LOOK[err.kind];
   const head = term.art
     ? withFace(term, face, "red", bubble(term, label, "b red", err.message), true)
-    : [`${paint(term, "Error:", "b red")} ${err.message}`];
+    : wrap(`Error: ${err.message}`, WIDTH);
   const fixes = fixesFor(err).flatMap((fix, i) =>
     fix.split("\n").map((part, j) => (j === 0 ? `  ${i + 1}. ${part}` : `     ${part}`)),
   );

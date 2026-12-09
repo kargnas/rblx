@@ -630,7 +630,7 @@ fn render_error(term: &Terminal, err: &Failure) -> Vec<String> {
     let mut lines = if term.art {
         with_face(term, face, "red", &bubble(term, label, "b red", Some(&message)), true)
     } else {
-        vec![format!("{} {message}", term.paint("Error:", "b red"))]
+        wrap(&format!("Error: {message}"), WIDTH)
     };
     lines.push("What you can try:".into());
     for (i, fix) in err.fixes().iter().enumerate() {
