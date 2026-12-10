@@ -116,6 +116,11 @@ def send(url, body, headers):
         raise RobloxError("network", f"Network error: {getattr(err, 'reason', err)}")
 
 
+def js_number(text):
+    number = float(text)
+    return int(number) if number.is_integer() and abs(number) < 2**53 else number
+
+
 def api(url, body=None):
     status, headers, raw = send(url, body, {})
     csrf_token = headers.get("x-csrf-token")
@@ -126,7 +131,7 @@ def api(url, body=None):
     if not 200 <= status < 300:
         raise RobloxError("http", f"Roblox API returned HTTP {status}.", status=status)
     try:
-        return json.loads(raw)
+        return json.loads(raw, parse_float=js_number)
     except ValueError as err:
         raise RobloxError("invalid", f"Invalid response from Roblox API: {err}")
 

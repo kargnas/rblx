@@ -156,7 +156,23 @@ fn api(url: &str, body: Option<Value>) -> Result<Value, Failure> {
         code => return Err(Failure::Status(code)),
     }
     let text = res.body_mut().read_to_string().map_err(|err| Failure::Network(err.to_string()))?;
-    serde_json::from_str(&text).map_err(|err| Failure::Invalid(err.to_string()))
+    let mut parsed = serde_json::from_str(&text).map_err(|err| Failure::Invalid(err.to_string()))?;
+    js_numbers(&mut parsed);
+    Ok(parsed)
+}
+
+fn js_numbers(value: &mut Value) {
+    match value {
+        Value::Number(n) if n.is_f64() => {
+            let number = n.as_f64().expect("f64 number");
+            if number.fract() == 0.0 && number.abs() < 9_007_199_254_740_992.0 {
+                *value = json!(number as i64);
+            }
+        }
+        Value::Array(items) => items.iter_mut().for_each(js_numbers),
+        Value::Object(fields) => fields.values_mut().for_each(js_numbers),
+        _ => {}
+    }
 }
 
 fn lookup_user(name: &str) -> Result<Value, Failure> {
