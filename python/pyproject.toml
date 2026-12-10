@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rblx-cli"
-version = "0.2.1"
+version = "0.3.0"
 description = "Command-line tool for looking up Roblox users, avatars, outfits, catalog items, and games"
 readme = "README.md"
 license = "MIT"
