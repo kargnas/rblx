@@ -7,3 +7,4 @@ build/
 __pycache__/
 *.tgz
 .DS_Store
+.agents/ai-tasks/

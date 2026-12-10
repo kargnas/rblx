@@ -1,7 +1,7 @@
 {
   "name": "rblx-cli",
   "version": "0.2.1",
-  "description": "Command-line tool for looking up Roblox users, avatars, and online status",
+  "description": "Command-line tool for looking up Roblox users, avatars, outfits, catalog items, and games",
   "bin": {
     "rblx": "bin/rblx.js"
   },
