@@ -135,6 +135,24 @@ $ rblx rank --by followers Roblox builderman Linkmon99
 
 Run `rblx --help` for all commands.
 
+## Development
+
+The three implementations must print the same bytes. `node scripts/parity.mjs` builds the Rust
+and Python versions, runs every case against all three, and compares stdout, stderr, and exit
+codes in pipe, `--json`, and terminal modes. It needs Node.js, cargo, and uv. The cases call the
+live Roblox API and wait out its rate limits, so a full run takes about 15 minutes.
+
+```sh
+node scripts/parity.mjs                      # every case, all three implementations
+node scripts/parity.mjs catalog game         # cases whose names start with these words
+node scripts/parity.mjs --impls=node,rust    # compare two implementations
+node scripts/parity.mjs --skip=outfit        # leave out cases by name
+```
+
+A case passes with `DRIFT` when only numbers differ, such as player counts that changed between
+the runs. The outputs of failed and drifted cases are saved in a temporary folder that the
+summary names.
+
 ## License
 
 MIT
