@@ -1614,7 +1614,7 @@ fn parse_call(spec: &Command, tokens: &[String]) -> Option<Call> {
 }
 
 fn main() {
-    let argv: Vec<String> = std::env::args().skip(1).collect();
+    let argv: Vec<String> = std::env::args_os().skip(1).map(|arg| arg.to_string_lossy().into_owned()).collect();
     let command = argv.first().map_or("", String::as_str);
     if matches!(command, "" | "-h" | "--help") {
         println!("{HELP}");
