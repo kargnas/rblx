@@ -9,6 +9,8 @@ published for three package managers, and every version prints the same output.
 | [crates.io](https://crates.io/crates/rblx-cli) | `cargo install rblx-cli` | [`rust/`](rust) |
 | [PyPI](https://pypi.org/project/rblx-cli/) | `pip install rblx-cli` | [`python/`](python) |
 
+`cargo install rblx` installs the same Rust build from the [`rblx`](https://crates.io/crates/rblx) crate, with the command name `rblx`.
+
 ## Usage
 
 ```sh
