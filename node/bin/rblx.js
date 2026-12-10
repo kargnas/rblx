@@ -285,7 +285,7 @@ async function resolveUser(input) {
 
 async function resolveGame(placeId) {
   const { universeId } = await api(`https://apis.roblox.com/universes/v1/places/${placeId}/universe`);
-  if (universeId === null) throw gameNotFound(placeId);
+  if (universeId == null) throw gameNotFound(placeId);
   const { data } = await api(`https://games.roblox.com/v1/games?universeIds=${universeId}`);
   const game = data.find((g) => g.id === universeId);
   if (!game) throw gameHidden(placeId);
