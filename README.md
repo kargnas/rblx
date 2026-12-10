@@ -153,6 +153,23 @@ A case passes with `DRIFT` when only numbers differ, such as player counts that 
 the runs. The outputs of failed and drifted cases are saved in a temporary folder that the
 summary names.
 
+## Releases
+
+Do not change the version by hand. When a push to `main` changes `node/`, `rust/`, or `python/`,
+[`.github/workflows/release.yml`](.github/workflows/release.yml) releases all three packages:
+
+1. It runs the parity cases that need no network (`node scripts/parity.mjs help usage version`).
+2. `scripts/bump-version.mjs` reads the commit messages since the last `v*` tag and sets the
+   same version in the three manifests. A `type!:` commit or a `BREAKING CHANGE:` line raises
+   the major version, a `feat` commit raises the minor version, and any other commit raises the
+   patch version.
+3. It pushes a `chore: <version> 버전` commit and a `v<version>` tag to `main`.
+4. It publishes the tagged commit to npm, crates.io (`rblx-cli` and `rblx`), and PyPI with
+   trusted publishing, so the repository stores no registry token.
+
+If one registry fails, re-run only the failed job from the Actions page. A push that changes only
+other files, such as this README, does not release.
+
 ## License
 
 MIT
