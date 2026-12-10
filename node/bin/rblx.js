@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-const HELP = `Usage: rblx-cli <command> [args]
+import { readFileSync } from "node:fs";
+
+const HELP = `Usage: rblx <command> [args]
 
 Commands:
   user <name>              Look up a Roblox user by username
@@ -8,6 +10,7 @@ Commands:
 
 Options:
   --json        Print JSON (avatar, presence)
+  --version     Show the version
   -h, --help    Show this help`;
 
 const GROUPS = ["clothing", "accessories", "face", "body", "animations", "other"];
@@ -448,6 +451,11 @@ const json = args.length !== rest.length;
 if (!command || command === "-h" || command === "--help") {
   console.log(HELP);
   process.exit(command ? 0 : 1);
+}
+
+if (command === "--version") {
+  console.log(JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version);
+  process.exit(0);
 }
 
 const commands = {

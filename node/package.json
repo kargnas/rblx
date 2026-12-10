@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "description": "Command-line tool for looking up Roblox users, avatars, and online status",
   "bin": {
-    "rblx-cli": "bin/rblx-cli.js"
+    "rblx": "bin/rblx.js"
   },
   "files": [
     "bin"

@@ -18,7 +18,7 @@ classifiers = [
 ]
 
 [project.scripts]
-rblx-cli = "rblx_cli:main"
+rblx = "rblx_cli:main"
 
 [project.urls]
 Homepage = "https://github.com/kargnas/rblx"

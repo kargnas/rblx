@@ -11,6 +11,10 @@ authors = ["kargnas"]
 homepage = "https://github.com/kargnas/rblx"
 repository = "https://github.com/kargnas/rblx"
 
+[[bin]]
+name = "rblx"
+path = "src/main.rs"
+
 [dependencies]
 serde_json = { version = "1.0.157", features = ["preserve_order"] }
 ureq = "3.6.0"

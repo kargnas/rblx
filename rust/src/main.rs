@@ -4,7 +4,7 @@ use std::process::exit;
 use std::sync::LazyLock;
 use ureq::Agent;
 
-const HELP: &str = "Usage: rblx-cli <command> [args]
+const HELP: &str = "Usage: rblx <command> [args]
 
 Commands:
   user <name>              Look up a Roblox user by username
@@ -13,6 +13,7 @@ Commands:
 
 Options:
   --json        Print JSON (avatar, presence)
+  --version     Show the version
   -h, --help    Show this help";
 
 const GROUPS: [&str; 6] = ["clothing", "accessories", "face", "body", "animations", "other"];
@@ -650,6 +651,10 @@ fn main() {
         }
         Some("-h" | "--help") => {
             println!("{HELP}");
+            return;
+        }
+        Some("--version") => {
+            println!("{}", env!("CARGO_PKG_VERSION"));
             return;
         }
         Some(command) => command,

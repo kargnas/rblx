@@ -5,8 +5,9 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from importlib.metadata import version
 
-HELP = """Usage: rblx-cli <command> [args]
+HELP = """Usage: rblx <command> [args]
 
 Commands:
   user <name>              Look up a Roblox user by username
@@ -15,6 +16,7 @@ Commands:
 
 Options:
   --json        Print JSON (avatar, presence)
+  --version     Show the version
   -h, --help    Show this help"""
 
 GROUPS = ["clothing", "accessories", "face", "body", "animations", "other"]
@@ -497,6 +499,9 @@ def main():
     if not argv or argv[0] in ("-h", "--help"):
         print(HELP)
         sys.exit(0 if argv else 1)
+    if argv[0] == "--version":
+        print(version("rblx-cli"))
+        return
     command, rest = argv[0], argv[1:]
     args = [arg for arg in rest if arg != "--json"]
     as_json = len(args) != len(rest)

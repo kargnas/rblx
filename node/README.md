@@ -8,15 +8,15 @@ Look up Roblox users, avatars, and online status from the command line.
 npm install -g rblx-cli
 ```
 
-Requires Node.js 18 or later.
+This installs the `rblx` command. Requires Node.js 18 or later.
 
 ## Usage
 
 ```sh
-rblx-cli user Roblox         # user ID, username, display name, verified badge
-rblx-cli avatar builderman   # avatar image URL and worn items with prices
-rblx-cli presence 1          # offline, online, in-game, or in-studio
-rblx-cli avatar 1 --json     # machine-readable output
+rblx user Roblox         # user ID, username, display name, verified badge
+rblx avatar builderman   # avatar image URL and worn items with prices
+rblx presence 1          # offline, online, in-game, or in-studio
+rblx avatar 1 --json     # machine-readable output
 ```
 
 `avatar` and `presence` accept a username or a numeric user ID.
@@ -24,7 +24,7 @@ rblx-cli avatar 1 --json     # machine-readable output
 ## Sample output
 
 ```
-$ rblx-cli avatar builderman
+$ rblx avatar builderman
 ━━ builderman (@builderman) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 User ID       156
 Avatar type   R6
@@ -48,7 +48,7 @@ o   |  |   o 3     https://www.roblox.com/catalog/1142116
 ```
 
 ```
-$ rblx-cli presence Roblox
+$ rblx presence Roblox
 ━━ Roblox (@Roblox) ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
  .---.   .----------------.
  (- -)  -| z z z  Offline |
@@ -77,4 +77,4 @@ Note: Without signing in, Roblox reports most players as offline.
 - `--json` prints every field, including the item `group` (clothing,
   accessories, face, body, animations, or other).
 
-Run `rblx-cli --help` for all commands.
+Run `rblx --help` for all commands.
